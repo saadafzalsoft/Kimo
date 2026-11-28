@@ -115,8 +115,43 @@
       overflow: hidden;
       background: #f8faf9;
     }
-    .kino-main-stage img { width: 100%; height: auto; display: none; }
-    .kino-main-stage img.is-active { display: block; }
+    .kino-stage-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      align-items: flex-start;
+    }
+    .kino-stage-track::-webkit-scrollbar { display: none; }
+    .kino-stage-track img {
+      flex: 0 0 100%;
+      width: 100%;
+      height: auto;
+      scroll-snap-align: start;
+      display: block;
+    }
+    .kino-stage-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(21, 76, 102, 0.2);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--green-dark);
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .kino-stage-arrow:hover { background: #ffffff; }
+    .kino-stage-arrow--prev { left: 10px; }
+    .kino-stage-arrow--next { right: 10px; }
     .kino-hero-overlay {
       position: absolute;
       top: 0;
@@ -984,14 +1019,18 @@
       <div class="kino-hero-grid">
         <!-- Left Sticky Gallery -->
         <div class="kino-gallery-sticky">
-          <div class="kino-main-stage" id="kinoMainStage">
-            <img class="is-active" src="images/product/Product_advertisement_for_deodor…_b505e3fe_2K.jpg" alt="Kino Whole Body Cream Deodorant" decoding="async" fetchpriority="high">
-            <img src="images/product/Product_scent_comparison_infogra…_d2c3a957_2K.jpg" alt="Kino Scent Comparison" decoding="async">
-            <img src="images/product/KINO_product_usage_infographic_s…_be47eaf7_2K.jpg" alt="Kino Product Usage" decoding="async">
-            <img src="images/product/KINO_product_benefits_infographic_9263f8f4_2K.jpg" alt="Kino Product Benefits" decoding="async">
-            <img src="images/product/KINO_product_features_infographic_f1b22df9_2K.jpg" alt="Kino Product Features" decoding="async">
-            <img src="images/product/KINO_whole_body_cream_deodorant_0751a7f4_2K.jpg" alt="Kino Whole Body Deodorant" decoding="async">
-            <img src="images/product/Kino_body_cream_deodorant_infogr…_70f2f5ba_2K.jpg" alt="Kino Deodorant Infographic" decoding="async">
+          <div class="kino-main-stage">
+            <button type="button" class="kino-stage-arrow kino-stage-arrow--prev" id="heroPrev" aria-label="Previous image">‹</button>
+            <div class="kino-stage-track" id="kinoMainStage">
+              <img src="images/product/Product_advertisement_for_deodor…_b505e3fe_2K.jpg" alt="Kino Whole Body Cream Deodorant" decoding="async" fetchpriority="high">
+              <img src="images/product/Product_scent_comparison_infogra…_d2c3a957_2K.jpg" alt="Kino Scent Comparison" decoding="async">
+              <img src="images/product/KINO_product_usage_infographic_s…_be47eaf7_2K.jpg" alt="Kino Product Usage" decoding="async">
+              <img src="images/product/KINO_product_benefits_infographic_9263f8f4_2K.jpg" alt="Kino Product Benefits" decoding="async">
+              <img src="images/product/KINO_product_features_infographic_f1b22df9_2K.jpg" alt="Kino Product Features" decoding="async">
+              <img src="images/product/KINO_whole_body_cream_deodorant_0751a7f4_2K.jpg" alt="Kino Whole Body Deodorant" decoding="async">
+              <img src="images/product/Kino_body_cream_deodorant_infogr…_70f2f5ba_2K.jpg" alt="Kino Deodorant Infographic" decoding="async">
+            </div>
+            <button type="button" class="kino-stage-arrow kino-stage-arrow--next" id="heroNext" aria-label="Next image">›</button>
           </div>
 
           <div class="kino-thumbs" id="kinoThumbs">
@@ -1264,53 +1303,53 @@
             <path d="M 308 232 Q 280 205 252 198" stroke="#154c66" stroke-width="1" fill="none" opacity="0.55"></path>
           </svg>
           <div class="kino-callout kino-callout--tl">
-            <img src="images/real/Rose_hips_and_grapefruit_slices_2425bb45_2K.jpg" alt="Rose Hips &amp; Grapefruit" loading="lazy">
-            <span>Rose Hips &amp;<br>Grapefruit</span>
+            <img src="images/product/Coconut_and_green_apple_arrangement_d1dc6941_2K.jpg" alt="Coconut &amp; Apple Extract" loading="lazy">
+            <span>Coconut &amp;<br>Apple Extract</span>
           </div>
           <div class="kino-callout kino-callout--tr">
-            <img src="images/real/Coconut_and_apple_extract_81237375_2K.jpg" alt="Coconut &amp; Apple Extract" loading="lazy">
-            <span>Coconut &amp;<br>Apple Extract</span>
+            <img src="images/product/Avocado_and_skincare_serum_droplets_334f285c_2K.jpg" alt="Niacinamide &amp; Avocado" loading="lazy">
+            <span>Niacinamide &amp;<br>Avocado</span>
           </div>
           <div class="kino-diagram-center">
             <img src="images/SummerTube.png" alt="Kino Summer Coconut Tube" loading="lazy">
           </div>
           <div class="kino-callout kino-callout--bl">
-            <img src="images/real/Avocado_and_niacinamide_serum_46ad0497_2K.jpg" alt="Niacinamide &amp; Avocado" loading="lazy">
-            <span>Niacinamide &amp;<br>Avocado</span>
+            <img src="images/product/Grapes_and_oil_in_dish_f0308051_2K.jpg" alt="Vitamin E &amp; Resveratrol" loading="lazy">
+            <span>Vitamin E &amp;<br>Resveratrol</span>
           </div>
           <div class="kino-callout kino-callout--br">
-            <img src="images/real/Tea_tree_and_sea_salt_35f8510d_2K.jpg" alt="Tea Tree &amp; Sea Salt" loading="lazy">
-            <span>Tea Tree &amp;<br>Sea Salt</span>
+            <img src="images/product/Skincare_serum_droplets_on_glass_65450bf4_2K.jpg" alt="Glycerin &amp; Saccharide Isomerate" loading="lazy">
+            <span>Glycerin &amp;<br>Saccharide</span>
           </div>
         </div>
         <div class="kino-2x2">
           <div class="kino-ing-card">
             <div class="kino-ing-head">
-              <img src="images/real/Rose_hips_and_grapefruit_slices_2425bb45_2K.jpg" alt="Rose Hips &amp; Grapefruit" loading="lazy">
-              <h4>Rose Hips &amp; Grapefruit</h4><span class="kino-mob-plus">+</span>
-            </div>
-            <p>Botanical antioxidant blend behind our signature Zesty Rose scent that keeps skin bright.*</p>
-          </div>
-          <div class="kino-ing-card">
-            <div class="kino-ing-head">
-              <img src="images/real/Coconut_and_apple_extract_81237375_2K.jpg" alt="Coconut &amp; Apple Extract" loading="lazy">
+              <img src="images/product/Coconut_and_green_apple_arrangement_d1dc6941_2K.jpg" alt="Coconut &amp; Apple Extract" loading="lazy">
               <h4>Coconut &amp; Apple Extract</h4><span class="kino-mob-plus">+</span>
             </div>
-            <p>Lightweight plant moisture behind Summer Coconut — glides smoothly with zero pore clogging.*</p>
+            <p>Lightweight plant moisture that glides smoothly without clogging pores, keeping skin soft and fresh.*</p>
           </div>
           <div class="kino-ing-card">
             <div class="kino-ing-head">
-              <img src="images/real/Avocado_and_niacinamide_serum_46ad0497_2K.jpg" alt="Niacinamide &amp; Avocado" loading="lazy">
+              <img src="images/product/Avocado_and_skincare_serum_droplets_334f285c_2K.jpg" alt="Niacinamide &amp; Avocado" loading="lazy">
               <h4>Niacinamide &amp; Avocado</h4><span class="kino-mob-plus">+</span>
             </div>
-            <p>Calms razor irritation, strengthens your natural skin barrier, and keeps delicate skin soft.*</p>
+            <p>Calms razor irritation, strengthens your natural skin barrier, and nourishes delicate underarm skin.*</p>
           </div>
           <div class="kino-ing-card">
             <div class="kino-ing-head">
-              <img src="images/real/Tea_tree_and_sea_salt_35f8510d_2K.jpg" alt="Tea Tree &amp; Sea Salt" loading="lazy">
-              <h4>Tea Tree &amp; Sea Salt</h4><span class="kino-mob-plus">+</span>
+              <img src="images/product/Grapes_and_oil_in_dish_f0308051_2K.jpg" alt="Vitamin E &amp; Resveratrol" loading="lazy">
+              <h4>Vitamin E &amp; Resveratrol</h4><span class="kino-mob-plus">+</span>
             </div>
-            <p>Targets odor-causing bacteria at the root for continuous 72-hour freshness everywhere.*</p>
+            <p>Potent botanical antioxidants that protect skin from daily stress and keep sensitive areas bright and smooth.*</p>
+          </div>
+          <div class="kino-ing-card">
+            <div class="kino-ing-head">
+              <img src="images/product/Skincare_serum_droplets_on_glass_65450bf4_2K.jpg" alt="Glycerin &amp; Saccharide Isomerate" loading="lazy">
+              <h4>Glycerin &amp; Saccharide Isomerate</h4><span class="kino-mob-plus">+</span>
+            </div>
+            <p>Deep, long-lasting hydration magnet that locks in moisture and prevents dryness for 72 hours.*</p>
           </div>
         </div>
       </div>
@@ -1525,17 +1564,36 @@
   <script>
     let currentPrice = '$49.98';
 
-    // Thumbnail switcher (instant pre-decoded stage toggle)
-    const stageImgs = document.querySelectorAll('#kinoMainStage img');
-    const thumbBtns = document.querySelectorAll('.kino-thumb');
+    // Hero scrollable slider + thumbnail sync
+    const heroStage = document.getElementById('kinoMainStage');
+    const thumbBtns = Array.from(document.querySelectorAll('.kino-thumb'));
+    const heroPrev = document.getElementById('heroPrev');
+    const heroNext = document.getElementById('heroNext');
+
+    function goToHeroSlide(idx) {
+      const clamped = (idx + thumbBtns.length) % thumbBtns.length;
+      heroStage.scrollTo({ left: clamped * heroStage.clientWidth, behavior: 'smooth' });
+      thumbBtns.forEach((b, i) => b.classList.toggle('is-active', i === clamped));
+    }
+
     thumbBtns.forEach((btn, idx) => {
       btn.addEventListener('click', () => {
         const targetIdx = btn.dataset.index !== undefined ? Number(btn.dataset.index) : idx;
-        stageImgs.forEach((img, i) => img.classList.toggle('is-active', i === targetIdx));
-        thumbBtns.forEach(b => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
+        goToHeroSlide(targetIdx);
       });
     });
+    heroPrev.addEventListener('click', () => {
+      const cur = Math.round(heroStage.scrollLeft / Math.max(1, heroStage.clientWidth));
+      goToHeroSlide(cur - 1);
+    });
+    heroNext.addEventListener('click', () => {
+      const cur = Math.round(heroStage.scrollLeft / Math.max(1, heroStage.clientWidth));
+      goToHeroSlide(cur + 1);
+    });
+    heroStage.addEventListener('scroll', () => {
+      const cur = Math.round(heroStage.scrollLeft / Math.max(1, heroStage.clientWidth));
+      thumbBtns.forEach((b, i) => b.classList.toggle('is-active', i === cur));
+    }, { passive: true });
 
     // Bundle selector
     function updateCta() {
