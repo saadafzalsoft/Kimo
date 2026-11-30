@@ -76,6 +76,12 @@
       padding: 8px 16px;
       font-size: 12px;
       font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 900px) {
+      .kino-topbar { font-size: 10px; padding: 7px 8px; }
     }
 
     /* Header */
@@ -330,12 +336,17 @@
       color: var(--text-dark);
       margin-bottom: 10px;
     }
+    @keyframes kinoPulse {
+      0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55); }
+      70% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    }
     .kino-pulse-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #287496;
-      box-shadow: 0 0 0 3px rgba(40, 116, 150, 0.25);
+      background: #16a34a;
+      animation: kinoPulse 1.8s infinite;
     }
 
     /* Solid Emerald CTA Button (Matching Lymphoria) */
@@ -1065,41 +1076,41 @@
           <div class="kino-hero-controls">
             <!-- 3 Bundle Cards -->
           <div class="kino-bundles" id="kinoBundles">
-            <div class="kino-bundle-card" data-price="$24.99">
-              <img class="kino-bundle-img" src="images/product/Deodorant_tube_on_wooden_surface_a7995a79_2K.jpg" alt="Buy One">
+            <div class="kino-bundle-card" data-price="$29.99">
+              <img class="kino-bundle-img" src="images/product/Deodorant_tube_on_wooden_surface_a7995a79_2K.jpg" alt="Buy 1 Tube">
               <div class="kino-bundle-info">
-                <div class="kino-bundle-name">Buy One</div>
-                <div class="kino-bundle-save">You save $5.00</div>
+                <div class="kino-bundle-name">Buy 1 Tube</div>
+                <div class="kino-bundle-save" style="color:var(--text-muted);font-weight:400;">+ $5.99 shipping</div>
               </div>
               <div class="kino-bundle-prices">
-                <div class="kino-price-now">$24.99</div>
-                <div class="kino-price-was">$29.99</div>
+                <div class="kino-price-now">$29.99</div>
               </div>
             </div>
 
-            <div class="kino-bundle-card is-selected" data-price="$49.98">
-              <span class="kino-bundle-badge">Most Popular</span>
-              <img class="kino-bundle-img" src="images/product/Deodorant_tubes_displayed_on_wood_377bc49e_2K.jpg" alt="Buy Two">
+            <div class="kino-bundle-card" data-price="$59.98">
+              <img class="kino-bundle-img" src="images/product/Deodorant_tubes_displayed_on_wood_377bc49e_2K.jpg" alt="Buy 2, Get 1 FREE">
               <div class="kino-bundle-info">
-                <div class="kino-bundle-name">Buy Two (Get 1 Free)</div>
-                <div class="kino-bundle-save">You save $24.99</div>
+                <div class="kino-bundle-name">Buy 2, Get 1 FREE</div>
+                <div class="kino-bundle-save">Save $29.99</div>
+                <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">+ $5.99 shipping</div>
               </div>
               <div class="kino-bundle-prices">
-                <div class="kino-price-now">$49.98</div>
-                <div class="kino-price-was">$74.97</div>
+                <div class="kino-price-now">$59.98</div>
+                <div class="kino-price-was">$89.97</div>
               </div>
             </div>
 
-            <div class="kino-bundle-card" data-price="$74.97">
-              <span class="kino-bundle-badge">Free Shipping</span>
-              <img class="kino-bundle-img" src="images/product/Deodorant_tubes_and_soap_promoti…_bf1cf4c0_2K.jpg" alt="Buy Three">
+            <div class="kino-bundle-card is-selected" data-price="$89.97">
+              <span class="kino-bundle-badge">BEST VALUE</span>
+              <img class="kino-bundle-img" src="images/product/Deodorant_tubes_and_soap_promoti…_bf1cf4c0_2K.jpg" alt="Buy 3, Get 2 FREE + FREE Bar Soap">
               <div class="kino-bundle-info">
-                <div class="kino-bundle-name">Buy Three (Get 2 Free + Soap)</div>
-                <div class="kino-bundle-save">You save $64.93</div>
+                <div class="kino-bundle-name">Buy 3, Get 2 FREE<br>+ FREE Bar Soap</div>
+                <div class="kino-bundle-save">+ FREE Shipping<br>Save $59.98 + free gift</div>
               </div>
               <div class="kino-bundle-prices">
-                <div class="kino-price-now">$74.97</div>
-                <div class="kino-price-was">$139.90</div>
+                <div class="kino-price-now">$89.97</div>
+                <div class="kino-price-was">$149.95</div>
+                <div style="font-size:10.5px;color:var(--text-muted);margin-top:2px;">$17.99 per tube</div>
               </div>
             </div>
           </div>
@@ -1108,21 +1119,21 @@
           <div class="kino-toggle-row">
             <button type="button" class="kino-toggle-btn is-active" data-mode="once">
               <div class="kino-toggle-top"><span class="kino-radio-dot"></span> One-time purchase</div>
-              <div class="kino-toggle-price" id="oncePrice">$49.98</div>
+              <div class="kino-toggle-price" id="oncePrice">$89.97</div>
             </button>
             <button type="button" class="kino-toggle-btn" data-mode="sub">
-              <div class="kino-toggle-top"><span class="kino-radio-dot"></span> Subscribe &amp; Save</div>
-              <div class="kino-toggle-price" id="subPrice">$42.48</div>
+              <div class="kino-toggle-top"><span class="kino-radio-dot"></span> Subscribe &amp; Save 10%</div>
+              <div class="kino-toggle-price" id="subPrice">$80.97</div>
             </button>
           </div>
 
           <div class="kino-ready-ship">
             <span class="kino-pulse-dot"></span>
-            <span>Ready to ship - arrives within <u>3–5 business days</u></span>
+            <span>Ready to ship - arrives by <u id="kinoArrivalDate">December 3rd</u></span>
           </div>
 
           <button type="button" class="kino-cta-mint" id="kinoMainCta">
-            <span class="kino-cta-mint-main">Add To Cart – $49.98</span>
+            <span class="kino-cta-mint-main">Add To Cart – $89.97</span>
             <span class="kino-cta-mint-sub">✓ 30-Day Money Back Guarantee</span>
           </button>
 
@@ -1569,7 +1580,19 @@
   </footer>
 
   <script>
-    let currentPrice = '$49.98';
+    let currentPrice = '$89.97';
+
+    // Dynamic arrival date (today + 3 days)
+    (function setArrivalDate() {
+      const el = document.getElementById('kinoArrivalDate');
+      if (!el) return;
+      const d = new Date();
+      d.setDate(d.getDate() + 3);
+      const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const day = d.getDate();
+      const suf = (day % 10 === 1 && day !== 11) ? 'st' : (day % 10 === 2 && day !== 12) ? 'nd' : (day % 10 === 3 && day !== 13) ? 'rd' : 'th';
+      el.textContent = months[d.getMonth()] + ' ' + day + suf;
+    })();
 
     // Hero scrollable slider + thumbnail sync
     const heroStage = document.getElementById('kinoMainStage');
@@ -1640,7 +1663,7 @@
     function updateCta() {
       const activeMode = document.querySelector('.kino-toggle-btn.is-active').dataset.mode;
       const num = parseFloat(currentPrice.replace('$', ''));
-      const sub = '$' + (num * 0.85).toFixed(2);
+      const sub = '$' + (num * 0.90).toFixed(2);
       document.getElementById('oncePrice').textContent = currentPrice;
       document.getElementById('subPrice').textContent = sub;
       const finalPrice = activeMode === 'sub' ? sub : currentPrice;
